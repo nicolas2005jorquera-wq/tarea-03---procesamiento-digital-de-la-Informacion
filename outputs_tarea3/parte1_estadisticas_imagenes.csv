@@ -1,0 +1,13 @@
+id,folder,image_name,coins_count,resolucion_HxW,min_int,max_int,media_int,std_int
+1,all_coins,ecf7752465.jpg,1,924x1004,3,255,161.14,92.01
+2,china_coins,4ac89e7716.jpg,2,191x263,15,255,165.42,77.79
+3,euro_coins,b3f185cadd.jpg,8,164x308,1,255,173.75,60.76
+4,indian_coins,96ef4a2baf.jpg,1,225x225,1,255,165.05,55.19
+5,peso_coins,14641abdc0.jpg,2,340x546,0,255,196.38,63.84
+6,us_coins,705ab53a8e.jpg,6,451x600,0,255,237.84,36.4
+7,yen_coins,67b7a0a2d0.jpg,1,224x225,65,255,212.01,39.81
+8,euro_coins,c6484e1b02.jpg,2,307x614,1,255,191.38,58.93
+9,indian_coins,804eb6542a.jpg,10,1800x1284,0,255,43.0,71.09
+10,euro_coins,eba230ec7a.jpg,2,681x1024,0,255,216.46,68.61
+11,us_coins,667f23ae7b.jpg,2,225x225,0,255,200.64,58.24
+12,peso_coins,37b79ffb9e.jpg,3,183x275,0,255,190.97,51.26

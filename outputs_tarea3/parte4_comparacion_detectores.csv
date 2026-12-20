@@ -1,0 +1,10 @@
+detector,escenario,MAE,RMSE,tiempo_ms
+contours,Normal (γ=1.0),2.73,4.08,11.05
+contours,Sobreexpuesta (γ=1.6),2.73,3.91,12.68
+contours,Subexpuesta (γ=0.6),2.83,4.09,10.03
+hough,Normal (γ=1.0),122.37,175.09,540.73
+hough,Sobreexpuesta (γ=1.6),117.77,170.62,281.22
+hough,Subexpuesta (γ=0.6),121.57,172.1,254.82
+watershed,Normal (γ=1.0),1.53,2.44,42.16
+watershed,Sobreexpuesta (γ=1.6),1.77,2.64,41.09
+watershed,Subexpuesta (γ=0.6),1.57,2.48,42.41

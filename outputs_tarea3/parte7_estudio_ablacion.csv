@@ -1,0 +1,7 @@
+variante,MAE,RMSE,exact_acc_pct,delta_MAE
+Sin filtrado espacial,1.33,2.31,40.0,-0.2
+Otsu global (en vez de Adapt.),1.4,2.41,33.33,-0.13
+Propuesta completa (Config C),1.53,2.44,26.67,0.0
+Filtro Boxcar (en vez de Gauss),1.6,2.59,33.33,0.07
+Sin CLAHE (sin realce local),2.17,3.53,26.67,0.64
+Contornos (en vez de Watershed),2.73,4.08,16.67,1.2

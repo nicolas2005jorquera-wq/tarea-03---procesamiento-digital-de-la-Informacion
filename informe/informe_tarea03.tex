@@ -1,0 +1,503 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[a4paper, top=2.8cm, bottom=2.3cm, left=2.1cm, right=2.1cm, headheight=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{tgheros}
+\usepackage[scaled=0.85]{beramono}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[main=spanish, english]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\setlist[itemize]{label=\textcolor{utemaccent}{\textbullet}}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage{graphicx}
+\graphicspath{{../outputs_tarea3/}}
+\usepackage{float}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{utemblue}{RGB}{12, 48, 92}
+\definecolor{utemaccent}{RGB}{0, 128, 175}
+\definecolor{utemgold}{RGB}{198, 152, 54}
+\definecolor{softbg}{RGB}{243, 247, 252}
+\definecolor{borderblue}{RGB}{185, 208, 232}
+
+% Logo externo para el encabezado y portada (ubicado en ../logo/)
+\newcommand{\headerlogoimg}[1]{%
+    \raisebox{-0.5\height}{\includegraphics[height=0.85cm,keepaspectratio]{#1}}%
+}
+\newcommand{\coverlogoimg}[1]{%
+    \includegraphics[height=2.5cm,keepaspectratio]{#1}%
+}
+\newcommand{\headerlogo}{%
+    \IfFileExists{../logo/utem.pdf}{\headerlogoimg{../logo/utem.pdf}}{%
+    \IfFileExists{../logo/utem.png}{\headerlogoimg{../logo/utem.png}}{%
+    \IfFileExists{../logo/utem.jpg}{\headerlogoimg{../logo/utem.jpg}}{%
+    \IfFileExists{../logo/utem.jpeg}{\headerlogoimg{../logo/utem.jpeg}}{%
+    \textbf{\textcolor{white}{UTEM}}}}}}%
+}
+\newcommand{\coverlogo}{%
+    \IfFileExists{../logo/utem.pdf}{\coverlogoimg{../logo/utem.pdf}}{%
+    \IfFileExists{../logo/utem.png}{\coverlogoimg{../logo/utem.png}}{%
+    \IfFileExists{../logo/utem.jpg}{\coverlogoimg{../logo/utem.jpg}}{%
+    \IfFileExists{../logo/utem.jpeg}{\coverlogoimg{../logo/utem.jpeg}}{%
+    \textbf{\textcolor{white}{\Large UTEM}}}}}}%
+}
+
+% Estilo de encabezados y pies de pagina
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{%
+    \headerlogo\hspace{0.25cm}%
+    \begin{tabular}{@{}l@{}}
+        \textbf{\scriptsize\textcolor{utemblue}{UNIVERSIDAD TECNOLÓGICA METROPOLITANA}} \\[-2pt]
+        \scriptsize\textcolor{gray}{INFB6073 -- Procesamiento Digital de la Información}
+    \end{tabular}%
+}
+\fancyhead[R]{\scriptsize\textcolor{utemaccent}{\textbf{Tarea 3 -- Segundo Semestre 2026}}}
+\renewcommand{\headrulewidth}{1.2pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{utemblue}\leaders\hrule height \headrulewidth\hfill}}
+
+\fancyfoot[L]{\scriptsize\textcolor{gray}{Facultad de Ingeniería -- Depto. de Informática y Computación}}
+\fancyfoot[R]{\scriptsize\textcolor{utemblue}{\textbf{Página \thepage}}}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{borderblue}\leaders\hrule height \footrulewidth\hfill}}
+
+% Estilo de titulos de seccion
+\titleformat{\section}
+  {\Large\bfseries\color{utemblue}}
+  {\colorbox{utemblue}{\textcolor{white}{\,\thesection\,}}}
+  {0.6em}
+  {}
+  [\vspace{2pt}\textcolor{utemaccent}{\titlerule[1.2pt]}]
+
+\titleformat{\subsection}
+  {\large\bfseries\color{utemaccent}}
+  {\thesubsection}
+  {0.5em}
+  {}
+
+% Cajas decorativas para preguntas y sintesis
+\newtcolorbox{qbox}[2][]{
+    enhanced,
+    breakable,
+    colback=softbg,
+    colframe=utemblue,
+    colbacktitle=utemblue,
+    coltitle=white,
+    fonttitle=\bfseries\small,
+    title={#2},
+    boxrule=0.8pt,
+    leftrule=3.5pt,
+    arc=3pt,
+    top=6pt,
+    bottom=6pt,
+    left=8pt,
+    right=8pt,
+    #1
+}
+
+\newtcolorbox{highlightbox}[1][]{
+    enhanced,
+    breakable,
+    colback=white,
+    colframe=utemaccent,
+    boxrule=0.8pt,
+    leftrule=4pt,
+    arc=2pt,
+    top=6pt,
+    bottom=6pt,
+    left=10pt,
+    right=10pt,
+    #1
+}
+
+\newtcolorbox{covertitlebox}{
+    colback=softbg,
+    colframe=utemblue,
+    boxrule=1.2pt,
+    arc=5pt,
+    width=0.92\textwidth,
+    top=18pt,
+    bottom=18pt,
+    left=16pt,
+    right=16pt
+}
+
+\newtcolorbox{coverinfobox}{
+    colback=white,
+    colframe=utemaccent,
+    boxrule=0.9pt,
+    leftrule=4pt,
+    arc=3pt,
+    width=0.82\textwidth,
+    top=12pt,
+    bottom=12pt,
+    left=15pt,
+    right=15pt
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+
+\begin{document}
+
+% --- PORTADA ---
+\begin{titlepage}
+    \hypersetup{pageanchor=false}
+    \thispagestyle{empty}
+    \begin{tikzpicture}[remember picture, overlay]
+        % Banda superior institucional
+        \fill[utemblue] (current page.north west) rectangle ([yshift=-3.6cm]current page.north east);
+        \fill[utemgold] ([yshift=-3.6cm]current page.north west) rectangle ([yshift=-3.78cm]current page.north east);
+        % Marco decorativo de pagina
+        \draw[borderblue, line width=1pt] ([xshift=1.2cm, yshift=-4.4cm]current page.north west) rectangle ([xshift=-1.2cm, yshift=1.4cm]current page.south east);
+    \end{tikzpicture}
+
+    \vspace*{-2.4cm}
+    \noindent
+    \begin{minipage}[c]{0.16\textwidth}
+        \coverlogo
+    \end{minipage}%
+    \begin{minipage}[c]{0.84\textwidth}
+        \textcolor{white}{\Large \textbf{UNIVERSIDAD TECNOLÓGICA METROPOLITANA}}\\[0.15cm]
+        \textcolor{utemgold}{\normalsize \textbf{FACULTAD DE INGENIERÍA}}\\[0.08cm]
+        \textcolor{white}{\small Departamento de Informática y Computación}
+    \end{minipage}
+
+    \vspace{3.4cm}
+
+    \begin{center}
+        \begin{covertitlebox}
+            \centering
+            {\LARGE \textbf{\textcolor{utemblue}{DISEÑO Y EVALUACIÓN EXPERIMENTAL DE UN SISTEMA DE CONTEO AUTOMÁTICO DE MONEDAS}}}\\[0.45cm]
+            \textcolor{utemgold}{\rule{0.6\linewidth}{1.5pt}}\\[0.45cm]
+            {\large \textbf{\textcolor{utemaccent}{Asignatura: INFB6073 -- Procesamiento Digital de la Información}}}
+        \end{covertitlebox}
+    \end{center}
+
+    \vspace{3.2cm}
+
+    \begin{center}
+        \begin{coverinfobox}
+            \renewcommand{\arraystretch}{1.45}
+            \begin{tabular}{@{}ll@{}}
+                \textbf{\textcolor{utemblue}{Estudiante:}} & Nicolas Jorquera \\
+                \textbf{\textcolor{utemblue}{RUT:}} & 21.946.580-7 \\
+                \textbf{\textcolor{utemblue}{Profesor:}} & Jorge R. Vergara \\
+                \textbf{\textcolor{utemblue}{Semestre:}} & Segundo Semestre 2026 \\
+                \textbf{\textcolor{utemblue}{Fecha de entrega:}} & \today \\
+            \end{tabular}
+        \end{coverinfobox}
+    \end{center}
+
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+% --- 1. INTRODUCCIÓN ---
+\section{Introducción}
+
+El conteo automático de objetos en imágenes digitales constituye un problema clásico y fundamental del Procesamiento Digital de la Información (PDI). Cuando se aborda exclusivamente mediante técnicas clásicas ---sin recurrir a modelos de aprendizaje profundo---, el desempeño del sistema depende estrechamente de la interacción entre las propiedades radiométricas y espaciales de la escena (iluminación, contraste, textura del fondo y oclusión) y las etapas algorítmicas seleccionadas para su procesamiento.
+
+\begin{highlightbox}
+\textbf{Objetivo del Informe:} Diseñar, implementar y evaluar experimentalmente un sistema reproducible de conteo automático de monedas basado únicamente en técnicas clásicas de procesamiento digital de imágenes (ecualización adaptativa CLAHE, filtrado espacial pasa-bajo, umbralización global y adaptativa, morfología matemática, Transformada de Distancia con Watershed, Transformada de Hough Circular y análisis espectral mediante FFT 2D).
+\end{highlightbox}
+
+% --- 2. PARTE I: EXPLORACIÓN DE DATOS ---
+\section{Parte I: Comprensión del Problema y Exploración de Datos}
+
+\subsection{Descripción Global del Dataset}
+El conjunto de datos está indexado en \texttt{coins\_count\_values.csv} y contiene un total de 1.444 imágenes distribuidas de manera relativamente equilibrada entre 7 carpetas de divisas internacionales (\texttt{all\_coins}, \texttt{china\_coins}, \texttt{euro\_coins}, \texttt{indian\_coins}, \texttt{peso\_coins}, \texttt{us\_coins} y \texttt{yen\_coins}). Como se aprecia en la Figura~\ref{fig:resumen_dataset}, la distribución del conteo real presenta un marcado sesgo positivo: la mayoría de las escenas contiene entre 1 y 2 monedas, existiendo una cola larga de imágenes complejas con entre 10 y más de 30 monedas.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{00_resumen_dataset.png}
+    \caption{Distribución de imágenes por carpeta y frecuencia del conteo real de monedas (truncado en 30+).}
+    \label{fig:resumen_dataset}
+\end{figure}
+
+\subsection{Muestra Estratificada y Estadísticas Descriptivas}
+En cumplimiento de la pauta, se seleccionó una muestra estratificada de 12 imágenes representativas (Figura~\ref{fig:muestra_p1}) cubriendo distintos niveles de brillo, contraste, densidad y tipos de fondo. Para cada imagen se calcularon la resolución espacial, intensidades mínima y máxima, media ($\mu$) y desviación estándar ($\sigma$), cuyos valores completos se encuentran registrados en el archivo adjunto \texttt{outputs\_tarea3/\allowbreak parte1\_estadisticas\_imagenes.csv}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{parte1_muestra_imagenes.png}
+    \caption{Muestra estratificada de imágenes representativas seleccionadas del dataset para el análisis exploratorio.}
+    \label{fig:muestra_p1}
+\end{figure}
+
+\subsection{Análisis de Histogramas y Contraste}
+A partir de la muestra estratificada de 12 imágenes representativas, se calcularon los histogramas normalizados $p(i)$, porcentajes de saturación y el umbral óptimo de Otsu para 5 casos extremos de brillo, contraste y densidad (Figura~\ref{fig:histogramas}):
+
+\begin{qbox}{Diagnóstico de Histogramas (5 Imágenes Representativas)}
+\begin{itemize}[leftmargin=1.2em]
+    \item \textbf{\#1 (\texttt{all\_coins}, Real = 1, $\mu = 161{,}14$, $\sigma = 92{,}01$):} Alto contraste y bimodalidad clara entre el fondo blanco ($\ge 250$: $36{,}7\%$) y la moneda oscura. Otsu ($156$) separa bien la moneda salvo por la sombra suave inferior izquierda.
+    \item \textbf{\#6 (\texttt{us\_coins}, Real = 6, $\mu = 237{,}84$, $\sigma = 36{,}40$):} Bajo contraste global debido a que el fondo blanco satura el $77{,}8\%$ de los píxeles ($\ge 250$). El umbral de Otsu se desplaza a $200$.
+    \item \textbf{\#9 (\texttt{indian\_coins}, Real = 10, $\mu = 43{,}00$, $\sigma = 71{,}09$):} Afiche numismático oscuro con texto. El umbral de Otsu ($94$) no logra aislar las monedas sin capturar bordes ni texto del cartel.
+    \item \textbf{\#2 (\texttt{china\_coins}, Real = 2, $\mu = 165{,}42$, $\sigma = 77{,}79$):} Dos monedas superpuestas sobre fondo blanco ($39{,}8\%$ saturado en $\ge 250$), con umbral de Otsu en $175$.
+    \item \textbf{\#3 (\texttt{euro\_coins}, Real = 8, $\mu = 173{,}75$, $\sigma = 60{,}76$):} Presencia de marca de agua (\textit{CanStock}) que ensancha el histograma entre intensidades $100$ y $200$ (Otsu = $188$).
+\end{itemize}
+\end{qbox}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{parte1_histogramas_5_imagenes.png}
+    \caption{Histogramas normalizados $p(i)$ y umbral de Otsu para 5 imágenes representativas del dataset.}
+    \label{fig:histogramas}
+\end{figure}
+
+\subsection{Factores que Dificultan el Conteo Automático}
+La Figura~\ref{fig:factores} ilustra tres factores críticos identificados en la base de datos: (1) variación de iluminación y sombras proyectadas en \texttt{\#1 all\_coins}; (2) alta textura metálica y reflejos en fundas plásticas en \texttt{\#4 indian\_coins}; y (3) alta densidad, superposición y elementos ajenos (texto/logotipos) en \texttt{\#9 indian\_coins}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{parte1_factores_dificultad.png}
+    \caption{Ejemplos visuales de los tres principales factores de dificultad identificados en el dataset.}
+    \label{fig:factores}
+\end{figure}
+
+% --- 3. PARTE II: ESTRATEGIA DE PROCESAMIENTO ---
+\section{Parte II: Diseño de la Estrategia de Procesamiento}
+
+Se diseñó una cadena modular secuencial de 7 etapas implementada en la función \texttt{pipeline\_coins}, cuya arquitectura general se ilustra en el diagrama de bloques de la Figura~\ref{fig:diagrama_p2}. La estrategia combina normalización espacial, realce local de histograma (CLAHE), suavizado pasa-bajo, segmentación adaptativa, limpieza morfológica, separación de instancias mediante Transformada de Distancia + Watershed y filtrado geométrico por área relativa y circularidad ($4\pi A / P^2$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{parte2_diagrama_bloques.png}
+    \caption{Diagrama de bloques de la cadena de procesamiento propuesta, desde la imagen de entrada hasta el conteo final.}
+    \label{fig:diagrama_p2}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Resumen técnico y justificación de las etapas de la estrategia de procesamiento propuesta.}
+\label{tab:pipeline}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \rowcolor{utemblue!10}
+    \textbf{Etapa} & \textbf{Objetivo} & \textbf{Técnica} & \textbf{Parámetros} & \textbf{Justificación técnica} \\
+    \midrule
+1. Preprocesamiento & Estandarizar escala y canales & Resize (\texttt{INTER\_AREA}) + BGR a Gris & \texttt{max\_side=800} & Reduce coste computacional y unifica escalas espaciales. \\
+2. Realce local & Atenuar sombras suaves & CLAHE & \texttt{clip=2.0}, \texttt{tile=(8,8)} & Mejora el contraste local sin amplificar exceso de ruido global. \\
+3. Filtrado espacial & Atenuar ruido de alta frecuencia & Filtro Gaussiano pasa-bajo & \texttt{k=(5,5)}, $\sigma=1.2$ & Suaviza texturas metálicas preservando bordes circulares. \\
+4. Segmentación & Separar objetos del fondo & Adaptativa gaussiana & \texttt{block=31}, \texttt{C=7} & Tolera variaciones locales de iluminación mejor que Otsu global. \\
+5. Morfología & Limpiar ruido y rellenar huecos & Cierre + Apertura + relleno & \texttt{k=5x5}, \texttt{iter=2} & Elimina píxeles espurios y cierra discontinuidades en monedas. \\
+6. Separación & Separar monedas en contacto & Transformada Distancia + Watershed & \texttt{min\_dist=20}, \texttt{thresh=0.40} & Evita subconteo cuando dos o más monedas se tocan o solapan. \\
+7. Filtro geométrico & Descartar falsos positivos & Área relativa y circularidad & \texttt{area\_min=\allowbreak 0.002HW}, \texttt{circ$\ge$0.35} & Filtra fragmentos irregulares, texto y artefactos pequeños. \\
+    \bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{parte2_etapas_ejemplo.png}
+    \caption{Ejemplo visual de las etapas de procesamiento de la cadena propuesta.}
+    \label{fig:p2_etapas}
+\end{figure}
+
+% --- 4. PARTE III: EVALUACIÓN DE CONFIGURACIONES ---
+\section{Parte III: Evaluación Experimental de Configuraciones}
+
+Se evaluaron tres configuraciones distintas sobre la muestra estratificada de 30 imágenes (Figura~\ref{fig:p3_comp}):
+\begin{itemize}[leftmargin=1.2em]
+    \item \textbf{Config A (Baseline -- Otsu + Contornos):} MAE $\approx 2{,}48$ monedas y exactitud de conteo exacto $\approx 20{,}0\%$.
+    \item \textbf{Config B (CLAHE + Mediana + Adaptativa + Contornos):} MAE $\approx 2{,}58$ monedas y exactitud $\approx 16{,}7\%$.
+    \item \textbf{Config C (CLAHE + Gauss + Adaptativa + Watershed):} Mejor desempeño global, reduciendo el MAE a $\approx 1{,}53$ monedas y elevando la exactitud exacta a $\approx 26{,}7\%$.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{parte3_comparacion_configs.png}
+    \caption{Comparación de MAE y exactitud de conteo exacto (\%) entre las tres configuraciones.}
+    \label{fig:p3_comp}
+\end{figure}
+
+\subsection{Casos Exitosos y Fallidos (\texttt{Config C})}
+La Figura~\ref{fig:p3_casos} presenta los 3 mejores aciertos y los 3 mayores errores de \texttt{Config C}:
+\begin{itemize}[leftmargin=1.2em]
+    \item \textbf{Éxitos (Error = 0):} \texttt{all\_coins} (Real = 10, Est = 10), \texttt{us\_coins} (Real = 6, Est = 6) y \texttt{us\_coins} (Real = 4, Est = 4). En todos los casos el fondo es uniforme y Watershed delimita correctamente cada moneda.
+    \item \textbf{Fallos:} \texttt{indian\_coins} (Real = 10, Est = 1, Error = 9, afiche negro con texto), \texttt{yen\_coins} (Real = 6, Est = 0, Error = 6, fondo de cuero oscuro texturizado) y \texttt{euro\_coins} (Real = 8, Est = 4, Error = 4, marca de agua atravesando la fila central).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{parte3_exitos_vs_fallos.png}
+    \caption{Tres casos exitosos y tres casos fallidos obtenidos con \texttt{Config C}.}
+    \label{fig:p3_casos}
+\end{figure}
+
+% --- 5. PARTE IV: EVALUACIÓN DE DETECTORES ---
+\section{Parte IV: Evaluación de Métodos de Detección}
+
+Se compararon \textbf{Contornos}, \textbf{Watershed} y \textbf{Transformada de Hough Circular} bajo tres escenarios de iluminación mediante corrección gamma ($\gamma = 1{,}0$, $\gamma = 0{,}6$ subexpuesta y $\gamma = 1{,}6$ sobreexpuesta). Como muestra la Figura~\ref{fig:p4_illum}:
+\begin{itemize}[leftmargin=1.2em]
+    \item \textbf{Watershed} obtuvo el menor error en los tres escenarios (MAE $\approx 1{,}5$--$1{,}8$ monedas), seguido por \textbf{Contornos} (MAE $\approx 2{,}5$--$3{,}0$).
+    \item \textbf{Hough Circular} presentó un error severo (MAE $\approx 118$--$123$ monedas) debido a la generación masiva de círculos espurios sobre texturas, texto y bordes con \texttt{param2 = 32}.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{parte4_robustez_iluminacion.png}
+    \caption{Robustez frente a cambios de iluminación (MAE por detector y escenario gamma).}
+    \label{fig:p4_illum}
+\end{figure}
+
+Respecto a la \textbf{sensibilidad a parámetros clave} (Figura~\ref{fig:p4_sens}): en \textbf{Contornos}, el mínimo MAE ($\approx 2{,}40$) ocurre en \texttt{min\_circularity = 0.25} y empeora hacia $0{,}65$ ($\approx 2{,}86$); en \textbf{Watershed}, valores bajos de \texttt{ws\_thresh\_rel} ($0{,}20$--$0{,}30$) minimizan el error ($\approx 1{,}87$) mientras que $0{,}65$ lo eleva a $\approx 2{,}53$; y en \textbf{Hough}, incrementar \texttt{hough\_param2} de $20$ a $50$ reduce drásticamente el MAE de $\approx 151$ a $\approx 75$ al filtrar falsos positivos en el acumulador.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{parte4_sensibilidad_parametros.png}
+    \caption{Sensibilidad del MAE respecto a los parámetros clave de cada detector.}
+    \label{fig:p4_sens}
+\end{figure}
+
+\subsection{Comparación de Facilidad de Implementación y Coste Computacional}
+Complementando la precisión y la robustez frente a iluminación, la Tabla~\ref{tab:p4_cualitativa} resume la comparación cualitativa y computacional entre los tres detectores evaluados (tiempos por imagen registrados en \texttt{outputs\_tarea3/\allowbreak parte4\_comparacion\_detectores.csv}).
+
+\begin{table}[H]
+\centering
+\caption{Comparación de facilidad de implementación y coste computacional relativo por detector.}
+\label{tab:p4_cualitativa}
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \rowcolor{utemblue!10}
+    \textbf{Detector} & \textbf{Facilidad de implementación} & \textbf{Coste computacional} & \textbf{Observación principal} \\
+    \midrule
+    Contornos & Alta (pocas líneas con \texttt{findContours}) & Bajo (más rápido) & Falla al fusionar monedas en contacto o superpuestas. \\
+    Watershed & Media (requiere distancia y marcadores) & Moderado & Mejor equilibrio entre separación de instancias y estabilidad. \\
+    Hough Circular & Media (sintonía fina de \texttt{param1/2} y radios) & Alto (acumulador 3D) & Muy sensible a bordes, texto y texturas del fondo. \\
+    \bottomrule
+\end{tabularx}
+\end{table}
+
+% --- 6. PARTE V: DOMINIO FRECUENCIAL ---
+\section{Parte V: Relación entre Dominio Espacial y Dominio Frecuencial}
+
+El análisis mediante la Transformada Rápida de Fourier 2D (\texttt{fft2} + \texttt{fftshift}) y su espectro logarítmico $|F_{\text{log}}(u,v)| = \log(1 + |F(u,v)|)$ (Figura~\ref{fig:p5_fft}) evidencia una clara diferencia espectral entre ambos extremos del sistema:
+\begin{itemize}[leftmargin=1.2em]
+    \item \textbf{Caso exitoso (\texttt{all\_coins}, Real = 10, Est = 10, Err = 0):} El \textbf{98,8\%} de la energía se concentra en las \textbf{bajas frecuencias} y solo el \textbf{1,2\%} en las altas frecuencias, lo que refleja un fondo homogéneo y bordes limpios.
+    \item \textbf{Caso con error importante (\texttt{indian\_coins}, Real = 10, Est = 1, Err = 9):} La energía en \textbf{altas frecuencias} aumenta casi diez veces hasta el \textbf{11,6\%} (bajas frecuencias: \textbf{88,4\%}), debido a la gran cantidad de texto, líneas horizontales/verticales y transiciones abruptas del afiche numismático.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{parte5_analisis_fourier.png}
+    \caption{Espectro FFT 2D en escala logarítmica, reparto de energía baja/alta y perfil radial promedio.}
+    \label{fig:p5_fft}
+\end{figure}
+
+% --- 7. PARTE VI: DISCUSIÓN TÉCNICA ---
+\section{Parte VI: Discusión Técnica}
+
+\begin{qbox}{Respuestas a las 6 Preguntas de Discusión}
+\begin{enumerate}[leftmargin=1.3em]
+    \item \textbf{Principales dificultades:} La gran heterogeneidad del dataset (afiches con texto, fondos de cuero texturizado, marcas de agua, sombras direccionales y escalas extremas que activaron el corte \texttt{max\_area\_ratio = 0.35} en \texttt{all\_coins/ecf7752465.jpg}).
+    \item \textbf{Decisión técnica de mayor impacto:} Incorporar \textbf{Transformada de Distancia + Watershed} en lugar de contornos simples, lo que redujo el MAE de $\approx 2{,}48$--$2{,}58$ a $\approx 1{,}53$ monedas (y representó un $\Delta\text{MAE} \approx +1{,}20$ al removerlo en la ablación).
+    \item \textbf{Hipótesis iniciales incorrectas:} Suponer que Otsu global bastaría en la mayoría de las imágenes y que \texttt{HoughCircles} con un umbral estándar (\texttt{param2 = 32}) competiría con Watershed en escenas no controladas.
+    \item \textbf{Conceptos del curso aplicados:} Histogramas normalizados y umbralización de Otsu (Parte I), filtrado espacial pasa-bajo por convolución (Parte II), y Transformada de Fourier 2D / energía espectral por Parseval (Parte V) para cuantificar textura y ruido de alta frecuencia.
+    \item \textbf{Mejoras futuras:} Estimación adaptativa de escala (eliminando límites rígidos de área), sustracción de fondo para normalizar iluminación, uso de canales de color (HSV/LAB) y enfoques híbridos con aprendizaje automático.
+    \item \textbf{¿Son suficientes las técnicas clásicas?} En entornos controlados (fondo uniforme, buena iluminación y monedas separadas), son rápidas, interpretables y suficientes. En escenas no controladas con oclusiones, texto y texturas complejas, su alta sensibilidad a parámetros demuestra que no son suficientemente robustas por sí solas.
+\end{enumerate}
+\end{qbox}
+
+% --- 8. PARTE VII: ESTUDIO DE ABLACIÓN ---
+\section{Parte VII: Estudio de Ablación y Análisis de Sensibilidad}
+
+La Figura~\ref{fig:p7_imp} muestra el impacto $\Delta\text{MAE}$ respecto a la propuesta completa (\texttt{Config C}):
+\begin{itemize}[leftmargin=1.2em]
+    \item \textbf{Mayor impacto negativo al remover:} Sustituir Watershed por Contornos incrementa el error en $\Delta\text{MAE} \approx +1{,}20$, y eliminar CLAHE lo incrementa en $\Delta\text{MAE} \approx +0{,}64$.
+    \item \textbf{Efecto menor o redundante:} Reemplazar el filtro Gaussiano por Boxcar genera un aumento leve ($\Delta\text{MAE} \approx +0{,}07$), mientras que en la muestra evaluada usar Otsu global ($\Delta\text{MAE} \approx -0{,}13$) o eliminar el filtrado espacial ($\Delta\text{MAE} \approx -0{,}20$) redujeron ligeramente el MAE promedio.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{parte7_ablacion_impacto.png}
+    \caption{Impacto en MAE respecto a la propuesta completa (\texttt{Config C}) para cada ablación evaluada.}
+    \label{fig:p7_imp}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Síntesis del impacto de cada variante de ablación respecto a la propuesta completa (\texttt{Config C}).}
+\label{tab:p7_ablacion}
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\centering\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \rowcolor{utemblue!10}
+    \textbf{Variante evaluada} & \textbf{$\Delta\text{MAE}$ aprox.} & \textbf{Interpretación} \\
+    \midrule
+    Propuesta completa (\texttt{Config C}) & $0{,}00$ & Línea base de referencia. \\
+    Contornos (en vez de Watershed) & $+1{,}20$ & Mayor deterioro: se pierde capacidad de separar monedas en contacto. \\
+    Sin CLAHE (sin realce local) & $+0{,}64$ & Deterioro relevante ante sombras y bajo contraste local. \\
+    Filtro Boxcar (en vez de Gauss) & $+0{,}07$ & Efecto menor; el suavizado Gaussiano preserva mejor los bordes. \\
+    Otsu global (en vez de Adapt.) & $-0{,}13$ & Leve mejora en el promedio de la muestra por fondos mayormente uniformes. \\
+    Sin filtrado espacial & $-0{,}20$ & Ligera mejora en el promedio, sugiriendo posible sobre-suavizado en monedas pequeñas. \\
+    \bottomrule
+\end{tabularx}
+\end{table}
+
+En la comparación visual sobre el caso difícil \texttt{indian\_coins/804eb6542a.jpg} (Figura~\ref{fig:p7_vis}), casi todas las variantes con Watershed predicen Est = 1 (Err = 9) al fusionar el encabezado del afiche, mientras que la variante con Contornos no detecta ninguna moneda (Est = 0, Err = 10).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{parte7_ablacion_visual.png}
+    \caption{Comparación visual de las variantes de ablación sobre \texttt{indian\_coins/804eb6542a.jpg}.}
+    \label{fig:p7_vis}
+\end{figure}
+
+% --- 9. CONCLUSIONES ---
+\section{Conclusiones}
+
+\begin{highlightbox}
+\begin{itemize}[leftmargin=1.2em]
+    \item La configuración \texttt{Config C} (CLAHE + Filtro Gaussiano + Binarización Adaptativa + Watershed) alcanzó el mejor compromiso experimental en las Partes III y IV, superando consistentemente a Contornos y a la Transformada de Hough Circular.
+    \item El estudio de ablación confirmó que la separación mediante \textbf{Watershed} y el realce local \textbf{CLAHE} son los componentes de mayor contribución positiva dentro del pipeline clásico propuesto.
+    \item El análisis de Fourier 2D corroboró cuantitativamente que las escenas fallidas presentan casi diez veces más energía en altas frecuencias ($11{,}6\%$ frente a $1{,}2\%$) que las exitosas, explicando el deterioro de la segmentación ante fondos complejos, texto y marcas de agua.
+\end{itemize}
+\end{highlightbox}
+
+% --- 10. USO DE IA ---
+\section{Uso de Herramientas de Inteligencia Artificial}
+
+\begin{highlightbox}
+\begin{itemize}[leftmargin=1.2em]
+    \item \textbf{Herramientas utilizadas:} Gemini para estructurar el notebook reproducible en Python y la maquetación en LaTeX de este informe.
+    \item \textbf{Forma de uso:} Apoyo en la implementación modular de las Partes I--VII, generación de gráficos comparativos y redacción estructurada del documento.
+    \item \textbf{Aportes útiles:} Automatización de la carga estratificada, visualización etapa por etapa y diseño de las pruebas de iluminación, Fourier y ablación.
+    \item \textbf{Errores encontrados y corregidos:} Durante la ejecución se detectaron y corrigieron dos \texttt{KeyError} en el notebook: en la Parte IV (\texttt{values="MAE"} en vez de \texttt{"error\_abs"}) y en la Parte VII (\texttt{row\_vis['coins\_count']} en vez de \texttt{row\_vis['real']}).
+    \item \textbf{Verificación de resultados:} Ejecución completa del notebook sobre las imágenes reales en \texttt{outputs\_tarea3/}, inspección visual de cada figura y contraste directo con la teoría del curso.
+\end{itemize}
+\end{highlightbox}
+
+% --- 11. REFERENCIAS ---
+\begin{thebibliography}{9}
+
+\bibitem{vergara2026}
+Vergara, J. R. (2026). \textit{Apuntes de Cátedra: INFB6073 -- Procesamiento Digital de la Información}. Departamento de Informática y Computación, Universidad Tecnológica Metropolitana (UTEM).
+
+\bibitem{gonzalez2010}
+Gonzalez, R. C., \& Woods, R. E. (2010). \textit{Digital Image Processing}. Pearson.
+
+\bibitem{smith1997}
+Smith, S. W. (1997). \textit{The Scientist and Engineer's Guide to Digital Signal Processing}. California Technical Publishing.
+
+\bibitem{jahne2005}
+J\"ahne, B. (2005). \textit{Digital Image Processing}. Springer.
+
+\bibitem{otsu1979}
+Otsu, N. (1979). A threshold selection method from gray-level histograms. \textit{IEEE Transactions on Systems, Man, and Cybernetics}, 9(1), 62--66.
+
+\end{thebibliography}
+
+\end{document}

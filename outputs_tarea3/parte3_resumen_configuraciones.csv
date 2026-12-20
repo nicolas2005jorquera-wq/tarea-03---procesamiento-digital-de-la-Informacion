@@ -1,0 +1,4 @@
+config,n_imagenes,MAE,RMSE,exact_acc_pct,max_error,tiempo_medio_ms
+Config A (Otsu + Contornos),30,2.47,3.98,20.0,13,8.65
+Config B (CLAHE + Mediana + Adapt + Contornos),30,2.57,3.83,16.67,11,11.1
+Config C (CLAHE + Gauss + Adapt + Watershed),30,1.53,2.44,26.67,9,46.01
